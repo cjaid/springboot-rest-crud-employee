@@ -10,6 +10,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+// DAO does not have the @Transtactional, it has to be in the Service.
 @Repository
 public class EmployeeDAOJpaImpl implements EmployeeDAO {
 
@@ -32,5 +33,36 @@ public class EmployeeDAOJpaImpl implements EmployeeDAO {
 
         // return the results
         return employees;
+    }
+
+    @Override
+    public Employee findById(int id) {
+
+        // get employee
+        Employee employee = entityManager.find(Employee.class, id);
+
+        // return employee
+        return employee;
+    }
+
+    @Override
+    public Employee save(Employee theEmployee) {
+
+        // save employee
+        Employee employee = entityManager.merge(theEmployee);
+
+        // return the employee
+        return employee;
+    }
+
+    @Override
+    public void deleteById(int id) {
+
+        // find employee by id
+        Employee employee = entityManager.find(Employee.class, id);
+
+        // remove employee
+        entityManager.remove(employee);
+        
     }
 }
